@@ -208,6 +208,7 @@ export default function FreezeDriedPlanPage() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#money" className="rounded-full px-6 py-3 text-[14px] font-semibold text-white transition-transform hover:scale-[1.02]" style={{ background: A.pink }}>The numbers</a>
+          <a href="/freeze-dried-plan/Steps" className="rounded-full px-6 py-3 text-[14px] font-semibold text-white transition-transform hover:scale-[1.02]" style={{ background: A.green }}>Fripz start-up steps</a>
           <a href="#fresh" className="rounded-full border border-border px-6 py-3 text-[14px] font-semibold text-text-primary hover:border-pink">The fresh-food question</a>
           <a href="#pilot" className="rounded-full border border-border px-6 py-3 text-[14px] font-semibold text-text-primary hover:border-pink">Choose pilot products</a>
           <a href="#plan" className="rounded-full border border-border px-6 py-3 text-[14px] font-semibold text-text-primary hover:border-pink">Month-by-month plan</a>
