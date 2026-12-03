@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { FreezeDryCalculator } from "@/components/FreezeDryCalculator";
+import { A, type Accent, Eyebrow, H2, Lede, List, Table } from "./ui";
+import { MarketSections, CompetitionSection, ConsumersSection, ScaleSection, RegulationSection, MARKET_SOURCES } from "./market";
 
 // Freeze-dried food business plan and go-to-market (owner, 2026-12-03): Nishant and Niteesh Gupta are starting with a
 // 10 kg machine and want a Rs 1 crore business by the end of 2027. Shared by link only: not in the menu or the sitemap,
@@ -8,55 +10,9 @@ import { FreezeDryCalculator } from "@/components/FreezeDryCalculator";
 export const metadata: Metadata = {
   title: "Freeze-Dried Business Plan — Quintessence Analytics",
   description:
-    "From one 10 kg freeze dryer to a ₹1 crore run rate by December 2027: which products, which buyers, where to sell, unit costs, month-by-month plan and the rules that keep quality high.",
+    "From one 10 kg freeze dryer to a ₹1 crore run rate by December 2027 and beyond: the market, competitors and prices, consumers in India and the Gulf, products, unit costs, channels, regulations, a month-by-month plan and where the business can be by 2028 and 2030.",
   robots: { index: false, follow: false },
 };
-
-const A = { pink: "var(--pink)", blue: "var(--blue)", green: "var(--green)" } as const;
-type Accent = keyof typeof A;
-
-function Eyebrow({ children, accent }: { children: React.ReactNode; accent: Accent }) {
-  return <span className="text-[15px] font-semibold uppercase tracking-wide" style={{ color: A[accent] }}>{children}</span>;
-}
-function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="mt-3 max-w-3xl font-display text-[30px] font-bold leading-tight text-text-primary [text-wrap:balance]">{children}</h2>;
-}
-function Lede({ children }: { children: React.ReactNode }) {
-  return <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-text-secondary">{children}</p>;
-}
-function Dot({ accent }: { accent: Accent }) {
-  return <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: A[accent] }} aria-hidden />;
-}
-function List({ items, accent }: { items: string[]; accent: Accent }) {
-  return (
-    <ul className="grid gap-2.5">
-      {items.map((p) => (
-        <li key={p} className="flex gap-2.5 text-[14.5px] leading-relaxed text-text-primary"><Dot accent={accent} />{p}</li>
-      ))}
-    </ul>
-  );
-}
-function Table({ head, rows, firstBold = true }: { head: string[]; rows: (string | React.ReactNode)[][]; firstBold?: boolean }) {
-  const wide = head.length > 2
-  return (
-    <div className="mt-8 min-w-0 overflow-x-auto rounded-2xl border border-border">
-      <table className={`w-full ${wide ? "min-w-[640px]" : ""} border-collapse text-left text-[14px]`}>
-        <thead>
-          <tr className="bg-surface">
-            {head.map((h) => <th key={h} className="border-b border-border px-4 py-3 text-[12px] font-semibold uppercase tracking-wide text-text-muted">{h}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-b border-border last:border-0 align-top">
-              {r.map((c, j) => <td key={j} className={`px-4 py-3 leading-relaxed ${j === 0 && firstBold ? "font-semibold text-text-primary" : "text-text-secondary"}`}>{c}</td>)}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
 
 // ── Content ─────────────────────────────────────────────────────────────────
 
@@ -246,7 +202,7 @@ export default function FreezeDriedPlanPage() {
         </h1>
         <p className="mt-5 max-w-3xl text-[18px] leading-relaxed text-text-secondary">
           A plan for Nishant and Niteesh Gupta: what to make, who to sell to, where to sell, what each pack costs, and
-          what to do month by month - so the first machine teaches you the market and the second one builds the business.
+          what to do month by month - so the first machine teaches you the market and the second one builds the business. Plus the competition, buyers in India and the Gulf, the rules, and where this can be by 2028 and 2030.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#money" className="rounded-full px-6 py-3 text-[14px] font-semibold text-white transition-transform hover:scale-[1.02]" style={{ background: A.pink }}>The numbers</a>
@@ -275,6 +231,10 @@ export default function FreezeDriedPlanPage() {
           inside 2027 will be lower because the first half is the learning and ramp-up period.
         </p>
       </section>
+
+      <MarketSections />
+      <CompetitionSection />
+      <ConsumersSection />
 
       {/* Insights */}
       <section className="mx-auto max-w-6xl px-6 pb-24">
@@ -404,6 +364,8 @@ export default function FreezeDriedPlanPage() {
         <Table head={["Gate", "Test"]} rows={GATES.map((g) => [g.gate, g.test])} />
       </section>
 
+      <ScaleSection />
+
       {/* Quality */}
       <section className="mx-auto max-w-6xl px-6 pb-24">
         <div className="grid gap-12 lg:grid-cols-2">
@@ -426,6 +388,8 @@ export default function FreezeDriedPlanPage() {
           </div>
         </div>
       </section>
+
+      <RegulationSection />
 
       {/* Partners */}
       <section className="mx-auto max-w-6xl px-6 pb-24">
@@ -484,7 +448,7 @@ export default function FreezeDriedPlanPage() {
       <section className="mx-auto max-w-6xl px-6 pb-24">
         <h2 className="font-display text-[18px] font-bold text-text-primary">Sources (public listings, 3 December 2026)</h2>
         <ul className="mt-4 grid gap-1.5 text-[13px]">
-          {SOURCES.map((s) => (
+          {[...SOURCES, ...MARKET_SOURCES].map((s) => (
             <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="text-text-secondary underline decoration-border underline-offset-2 hover:text-text-primary">{s.label}</a></li>
           ))}
         </ul>
