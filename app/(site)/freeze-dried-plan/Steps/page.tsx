@@ -6,8 +6,8 @@ import { FripzSteps } from "@/components/FripzSteps";
 // to start the business, licences, a status column and who is responsible - only till our first production, simple and
 // chronological." Link only: not in the menu or the sitemap, and noindex.
 export const metadata: Metadata = {
-  title: "Fripz Start-up Steps — Quintessence Analytics",
-  description: "Every step to start Fripz freeze-dried foods under Quintessence Analytics, in order, from the partner agreement and licences to the first production batch - with status and owner for each.",
+  title: "Fripz Plans — Quintessence Analytics",
+  description: "Fripz freeze-dried foods under Quintessence Analytics: start-up steps to the first production batch, products and SOPs, finances and profit sharing, marketing - with status, owner and notes for every step.",
   robots: { index: false, follow: false },
 };
 
@@ -17,12 +17,12 @@ export default function FripzStepsPage() {
       <section className="mx-auto max-w-5xl px-6 pt-20 pb-10">
         <span className="text-[15px] font-semibold uppercase tracking-wide" style={{ color: "var(--pink)" }}>Fripz · a Quintessence Analytics brand</span>
         <h1 className="mt-4 font-display text-[40px] font-bold leading-[1.1] text-text-primary [text-wrap:balance]">
-          From today to our <span style={{ color: "var(--green)" }}>first production batch</span>
+          Fripz: <span style={{ color: "var(--green)" }}>every step</span>, one place
         </h1>
         <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-text-secondary">
-          Every step to start Fripz, in order. Fripz runs under Quintessence Analytics, the company we already have, so there
-          is no new company to form - we add the food business to it. Click a step to see the details and documents; set its
-          status and owner as we go.
+          Four plans in order: the start-up steps to our first production batch, the products and how we make them, the money
+          and how profit is shared, and how we market the brand. Click a step for the details; set its status and owner as we go,
+          and use the + on any step to add, edit or delete steps. Steps marked &ldquo;Often missed&rdquo; are ones new food businesses forget.
         </p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-text-secondary">
           <span><b style={{ color: "var(--text-muted)" }}>●</b> Not started</span>
