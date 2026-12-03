@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { FreezeDryCalculator } from "@/components/FreezeDryCalculator";
 import { A, type Accent, Eyebrow, H2, Lede, List, Table } from "./ui";
+import { PilotSection } from "./pilot";
+import { AwarenessSection } from "./awareness";
 import { MarketSections, CompetitionSection, ConsumersSection, ScaleSection, RegulationSection, MARKET_SOURCES } from "./market";
 
 // Freeze-dried food business plan and go-to-market (owner, 2026-12-03): Nishant and Niteesh Gupta are starting with a
@@ -206,6 +208,8 @@ export default function FreezeDriedPlanPage() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#money" className="rounded-full px-6 py-3 text-[14px] font-semibold text-white transition-transform hover:scale-[1.02]" style={{ background: A.pink }}>The numbers</a>
+          <a href="#fresh" className="rounded-full border border-border px-6 py-3 text-[14px] font-semibold text-text-primary hover:border-pink">The fresh-food question</a>
+          <a href="#pilot" className="rounded-full border border-border px-6 py-3 text-[14px] font-semibold text-text-primary hover:border-pink">Choose pilot products</a>
           <a href="#plan" className="rounded-full border border-border px-6 py-3 text-[14px] font-semibold text-text-primary hover:border-pink">Month-by-month plan</a>
         </div>
         <p className="mt-6 text-[13px] text-text-muted">Prepared 3 December 2026 · Prices are public listings seen that day; every other figure is a planning assumption - replace it with your own trial-batch numbers in January.</p>
@@ -235,6 +239,7 @@ export default function FreezeDriedPlanPage() {
       <MarketSections />
       <CompetitionSection />
       <ConsumersSection />
+      <AwarenessSection />
 
       {/* Insights */}
       <section className="mx-auto max-w-6xl px-6 pb-24">
@@ -278,6 +283,8 @@ export default function FreezeDriedPlanPage() {
           ))}
         </div>
       </section>
+
+      <PilotSection />
 
       {/* Unit economics */}
       <section id="money" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-24">
