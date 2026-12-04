@@ -63,6 +63,7 @@ export function Footer() {
               <li><Link href="/industries" className="text-[14px] text-dark-text/70 hover:text-pink">Industries</Link></li>
               <li><Link href="/insights" className="text-[14px] text-dark-text/70 hover:text-pink">Insights</Link></li>
               <li><Link href="/about" className="text-[14px] text-dark-text/70 hover:text-pink">About</Link></li>
+              <li><Link href="/partners" className="text-[14px] text-dark-text/70 hover:text-pink">Partners</Link></li>
               <li><Link href="/contact" className="text-[14px] text-dark-text/70 hover:text-pink">Contact</Link></li>
               <li><Link href="https://market-reports.com" target="_blank" rel="noopener noreferrer" className="text-[14px] text-dark-text/70 hover:text-pink">Market Reports ↗</Link></li>
             </ul>

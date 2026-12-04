@@ -12,6 +12,7 @@ const PAGES: { path: string; priority: number }[] = [
   { path: "/industries", priority: 0.7 },
   { path: "/insights", priority: 0.7 },
   { path: "/about", priority: 0.6 },
+  { path: "/partners", priority: 0.6 },
   { path: "/privacy", priority: 0.2 },
   { path: "/terms", priority: 0.2 },
 ];

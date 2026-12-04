@@ -6,7 +6,10 @@ import { trackLead } from "@/lib/track";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-export function ContactForm() {
+/** Optional preset for other pages (Partners, owner 2026-12-04): fixes the enquiry type and relabels the message box. */
+export type ContactPreset = { interest: string; messageLabel: string; placeholder: string; companyLabel?: string; button?: string; thanks?: string };
+
+export function ContactForm({ preset }: { preset?: ContactPreset } = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -48,7 +51,7 @@ export function ContactForm() {
         </span>
         <h3 className="mt-4 font-display text-[20px] font-semibold text-text-primary">Message sent</h3>
         <p className="mt-2 text-[14px] leading-relaxed text-text-secondary">
-          Thanks for reaching out — we&apos;ll get back to you within one business day.
+          {preset?.thanks ?? "Thanks for reaching out — we’ll get back to you within one business day."}
         </p>
       </div>
     );
@@ -61,12 +64,12 @@ export function ContactForm() {
         <Field label="Work email" name="email" type="email" required autoComplete="email" />
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Company" name="company" type="text" autoComplete="organization" />
-        <Field label="Which service are you interested in?" name="interest" type="text" placeholder="e.g. Custom market sizing" />
+        <Field label={preset?.companyLabel ?? "Company"} name="company" type="text" autoComplete="organization" />
+        {preset ? <input type="hidden" name="interest" value={preset.interest} /> : <Field label="Which service are you interested in?" name="interest" type="text" placeholder="e.g. Custom market sizing" />}
       </div>
       <div>
         <label className="mb-1.5 block text-[13px] font-semibold text-text-primary" htmlFor="message">
-          Tell us about the decision you&apos;re trying to make
+          {preset?.messageLabel ?? "Tell us about the decision you’re trying to make"}
         </label>
         <textarea
           id="message"
@@ -74,7 +77,7 @@ export function ContactForm() {
           required
           rows={5}
           className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-[14px] text-text-primary outline-none transition-colors focus:border-pink"
-          placeholder="What market, what timeframe, and what would a wrong answer cost you?"
+          placeholder={preset?.placeholder ?? "What market, what timeframe, and what would a wrong answer cost you?"}
         />
       </div>
 
@@ -90,7 +93,7 @@ export function ContactForm() {
         className="w-full rounded-full px-6 py-3.5 text-[14px] font-semibold text-white transition-transform hover:scale-[1.01] disabled:opacity-60 disabled:hover:scale-100 sm:w-auto"
         style={{ background: "var(--pink)" }}
       >
-        {status === "submitting" ? "Sending…" : "Send message"}
+        {status === "submitting" ? "Sending…" : preset?.button ?? "Send message"}
       </button>
       <p className="text-[12px] text-text-muted">
         We use what you send only to reply to you. See our{" "}

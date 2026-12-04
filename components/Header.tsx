@@ -18,6 +18,7 @@ const NAV: NavItem[] = [
   { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
   { label: "Engagements", href: "/pricing" },
+  { label: "Partners", href: "/partners" },
   { label: "Contact", href: "/contact" },
   { label: "Market Reports", href: "https://market-reports.com", external: true },
 ];
